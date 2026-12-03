@@ -50,19 +50,26 @@ Workflow `.github/workflows/pages.yml` уже лежит в проекте — �
 
 ## 2. Vercel — быстрее всего
 
-Плюсы: 1–2 минуты до ссылки, HTTPS, свой домен, preview-ссылки на каждую ветку.
-Минусы: нужен аккаунт (вход через GitHub), в бесплатном тарифе «для личных проектов».
+Плюсы: 1–2 минуты до ссылки, HTTPS, свой домен, автопересборка после `git push`.
+Минусы: нужен аккаунт, в бесплатном тарифе «для личных проектов».
 
-**Через сайт:** vercel.com → **Add New → Project** → **Import Git Repository** (тот же репозиторий) → определить настройки как Vite: Build Command `npm run build`, Output Directory `dist` → **Deploy**.
+Репозиторий уже на GitHub: `https://github.com/Saik2323/orcs-and-lumber`, так что импорт делается из готового кода.
 
-**Без сайта, из терминала:**
+1. Откройте **vercel.com** → **Add New… → Project**.
+2. В списке GitHub-репозиториев выберите **orcs-and-lumber**.
+   Если его нет в списке — нажмите **Adjust GitHub App Permissions** и дайте доступ к этому репозиторию.
+3. Настройки не трогайте: Vercel сам определит Vite (Build Command `npm run build`, Output Directory `dist`, Root `./`).
+4. **Deploy**. Через минуту получите адрес вида `https://orcs-and-lumber.vercel.app` (если имя занято глобально, Vercel добавит суффикс).
+
+Дальше любое изменение, отправленное в GitHub, Vercel собирает и публикует сам.
+
+**Альтернатива из терминала** (если сайт почему-то не открывается):
 
 ```bash
-npx vercel          # первый раз попросит войти в браузере
-npx vercel --prod   # боевой адрес
+npx vercel login
+npx vercel link --project orcs-and-lumber
+npx vercel --prod
 ```
-
-Готовая ссылка будет вида `https://orcs-and-lumber.vercel.app` — её и отправляйте другу.
 
 ---
 
